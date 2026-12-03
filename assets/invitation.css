@@ -1,0 +1,160 @@
+@font-face {
+  font-family: "Great Vibes";
+  src: url("GreatVibes-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root { --script: "Great Vibes", "Apple Chancery", cursive; }
+
+.music-controls {
+  display: flex;
+  justify-content: flex-end;
+  max-width: 900px;
+  margin-inline: auto;
+  padding: 12px max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) 16px;
+  background: #fff;
+}
+
+@media (min-width: 1050px) {
+  .music-controls {
+    position: fixed;
+    z-index: 10;
+    right: 16px;
+    bottom: 16px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+  }
+
+  .music-controls #music {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.music-controls #music {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 22px;
+}
+
+.card {
+  width: 100%;
+  max-width: 900px;
+  container-type: inline-size;
+  font-family: var(--serif);
+}
+
+/* The supplied invitation is a 383px-wide composition. */
+.card > section, .card > footer {
+  --u: calc(100cqw / 383);
+}
+
+.wish-section {
+  padding: calc(27 * var(--u)) 10% calc(22 * var(--u)) 33.42%;
+  background: white;
+}
+
+.wish-section::before, .giftsec::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  left: -20%;
+  top: calc(140 * var(--u));
+  width: 30%;
+  height: calc(343 * var(--u));
+  background: url("line-decoration.webp") center / contain no-repeat;
+  transform: rotate(180deg);
+}
+
+.wish-section h2, .giftsec h2 {
+  color: var(--deep);
+  font: bold calc(17 * var(--u))/1.25 var(--serif);
+  letter-spacing: .025em;
+  margin: 0;
+  text-align: right;
+}
+
+.wish-section .reply { margin: calc(26 * var(--u)) 0 0; }
+.wish-section form { gap: calc(12 * var(--u)); }
+.wish-section input, .wish-section textarea {
+  border: 1px solid #829e68;
+  border-radius: calc(5 * var(--u));
+  padding: calc(10 * var(--u)) calc(12 * var(--u));
+  font: calc(14 * var(--u))/1.4 Arial, sans-serif;
+  min-height: calc(40 * var(--u));
+}
+.wish-section textarea { height: calc(103 * var(--u)); }
+.wish-section ::placeholder { color: #829078; }
+.wish-actions { gap: calc(10 * var(--u)); }
+.wish-suggest {
+  width: calc(25 * var(--u));
+  height: calc(28 * var(--u));
+  border-radius: calc(6 * var(--u));
+  font-size: calc(15 * var(--u));
+}
+.wish-section form .btn {
+  min-height: calc(26 * var(--u));
+  padding: calc(4 * var(--u)) calc(17 * var(--u));
+  border-radius: calc(6 * var(--u));
+  font: bold calc(11 * var(--u))/1.25 var(--serif);
+}
+.wish-section .status:empty { display: none; }
+#wishes { gap: calc(10 * var(--u)); margin-top: calc(28 * var(--u)); }
+#wishes li {
+  padding: calc(13 * var(--u)) calc(14 * var(--u));
+  font: calc(13 * var(--u))/1.5 var(--serif);
+  color: var(--deep);
+  border-radius: calc(8 * var(--u));
+}
+#wishes .wish-header { flex-wrap: nowrap; gap: calc(10 * var(--u)); }
+#wishes .wish-header b { font: bold calc(13 * var(--u))/1.4 var(--serif); }
+#wishes time { max-width: 44%; text-align: left; font-size: calc(10 * var(--u)); }
+#wishes li p { margin-top: calc(7 * var(--u)); }
+#noWish { font: calc(13 * var(--u))/1.5 var(--serif); }
+
+.giftsec {
+  padding: calc(53 * var(--u)) 10% calc(24 * var(--u)) 33.42%;
+  min-height: 0;
+}
+.gift-flower { width: 44%; left: -26%; top: calc(12 * var(--u)); }
+.giftsec::before { top: calc(111 * var(--u)); }
+.gift-content { margin: 0; }
+.giftsec h2 { margin: 0 0 calc(27 * var(--u)); }
+.giftsec .envbtn {
+  width: calc(158 * var(--u));
+  max-width: 100%;
+  margin: 0 calc(-5 * var(--u)) 0 auto;
+}
+.gift-envelopes { height: calc(177 * var(--u)); }
+.gift-envelope { width: 66%; }
+.gift-envelope-left { left: 6%; top: 10%; transform: rotate(-6deg); }
+.gift-envelope-right { left: 39%; top: 17%; width: 53%; transform: rotate(8deg) scaleX(-1); }
+.gift-sparkle { top: 4%; right: 12%; font-size: calc(12 * var(--u)); }
+.gift-hint {
+  margin: calc(9 * var(--u)) 0 0;
+  color: var(--deep);
+  font: bold calc(10 * var(--u))/1.4 Arial,sans-serif;
+}
+.card footer {
+  padding: calc(18 * var(--u)) 8% calc(141 * var(--u));
+  background: white url("line-decoration (1).webp") right bottom / 58% auto no-repeat;
+}
+.card footer .lead {
+  max-width: none;
+  font: calc(10 * var(--u))/1.5 Arial,sans-serif;
+  color: var(--deep);
+}
+.card footer::after {
+  left: -22%;
+  width: 145%;
+  bottom: calc(-12 * var(--u));
+  height: calc(110 * var(--u));
+  background-size: auto 100%;
+}

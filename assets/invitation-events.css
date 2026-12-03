@@ -1,0 +1,180 @@
+/* Measurements follow the 383 px wide invitation artwork. */
+.card :is(.party, .venue, .schedule) {
+  --u: calc(100cqw / 383);
+  padding-inline: 10%;
+  background-color: white;
+}
+.card :is(.party, .venue, .schedule) h2 {
+  margin: 0;
+  color: var(--deep);
+  font: bold calc(17 * var(--u))/1.25 var(--serif);
+  letter-spacing: .015em;
+}
+.card .party {
+  padding-top: calc(30 * var(--u));
+  padding-bottom: calc(128 * var(--u));
+  text-align: right;
+  background-image: none;
+}
+.card .party::before, .card .schedule::before {
+  position: absolute;
+  z-index: -1;
+  content: '';
+  pointer-events: none;
+  width: calc(166 * var(--u));
+  height: calc(330 * var(--u));
+  background: url('flower-decoration.webp') left top / 100% auto no-repeat,
+              url('line-decoration.webp') right bottom / 40% auto no-repeat;
+}
+.card .party::before {
+  left: calc(-110 * var(--u));
+  top: calc(85 * var(--u));
+  transform: scaleX(-1);
+}
+.card .party::after, .card .place.schedule::after {
+  left: 0;
+  width: 100%;
+  height: calc(108 * var(--u));
+  background-size: 206% auto;
+  background-position: 14% bottom;
+}
+.party .party-intro {
+  margin: calc(22 * var(--u)) 0 calc(19 * var(--u));
+  font: bold calc(14 * var(--u))/1.4 var(--serif);
+}
+.card .party .time {
+  display:flex;
+  justify-content:flex-end;
+  gap:calc(22 * var(--u));
+  margin:0;
+  font:bold calc(13 * var(--u))/1.4 var(--serif);
+  text-transform:uppercase;
+  color:var(--ink);
+}
+.party-date {
+  margin: calc(22 * var(--u)) 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: calc(9 * var(--u));
+  color: var(--deep);
+}
+.party-date strong {font: normal calc(50 * var(--u))/.9 var(--serif);}
+.party-date div {
+  display: grid;
+  gap: calc(5 * var(--u));
+  padding-left: calc(9 * var(--u));
+  border-left: 1px solid var(--sage);
+  font: calc(14 * var(--u))/1.3 var(--serif);
+  text-transform: uppercase;
+  text-align: left;
+}
+.party>.small {margin:0;font:bold calc(10 * var(--u))/1.4 var(--serif);text-transform:uppercase;}
+.party>.small::before {content:'('}
+.party>.small::after {content:')'}
+.card .party .count-title {
+  margin: calc(36 * var(--u)) 0 calc(11 * var(--u));
+  font: normal calc(16 * var(--u))/1.35 var(--serif);
+  color: var(--ink);
+}
+.card #count {
+  justify-content: flex-end;
+  gap: .25em;
+  font: bold calc(16 * var(--u))/1.4 var(--serif);
+}
+.card #count div, .card #count b {font:inherit;color:inherit;}
+.card #count b {margin-right:.24em}
+.card #count div {text-transform:lowercase}
+.party-times {
+  display:flex;
+  justify-content:flex-end;
+  gap:calc(24 * var(--u));
+  margin:calc(32 * var(--u)) 0 calc(24 * var(--u));
+  text-align:center;
+}
+.party-times dt {font:bold calc(10 * var(--u))/1.5 var(--serif);text-transform:uppercase}
+.party-times dd {margin:calc(5 * var(--u)) 0 0;color:var(--deep);font:bold calc(17 * var(--u))/1.3 var(--serif)}
+.party .calbox {
+  width:86.25%;
+  margin:0 0 0 auto;
+  padding:calc(18 * var(--u)) calc(10 * var(--u));
+  border:1px solid var(--night);
+  border-radius:calc(16 * var(--u));
+  text-align:center;
+}
+.party .calbox h3 {margin:0 0 calc(13 * var(--u));font:normal calc(19 * var(--u))/1.4 var(--script);}
+.party .cal {row-gap:0;font:calc(10 * var(--u))/1.4 var(--serif);}
+.party .cal span {height:calc(28 * var(--u));aspect-ratio:auto;}
+.party .cal .h {
+  height:calc(26 * var(--u));
+  margin-bottom:calc(5 * var(--u));
+  padding:0;
+  font-size:inherit;
+  border-top:1px solid #dbe2d2;
+  border-bottom:2px solid var(--deep);
+}
+.party .cal .day::before {
+  content:'♥';
+  width:auto;height:auto;
+  background:none;clip-path:none;
+  color:var(--deep);
+  font:calc(28 * var(--u))/1 Georgia,serif;
+  filter:drop-shadow(0 1px 2px #22350c40);
+}
+.party .row {margin-top:calc(18 * var(--u))}
+.party #gcal {
+  font:calc(12 * var(--u))/1.6 var(--serif);
+  text-transform:none;
+  text-underline-offset:.24em;
+  min-height:0;
+}
+.party .rsvp-link {
+  min-height:0;
+  margin-top:calc(20 * var(--u));
+  padding:calc(7 * var(--u)) calc(20 * var(--u)) !important;
+  font:bold calc(13 * var(--u))/1.35 var(--serif);
+  border-radius:calc(6 * var(--u));
+}
+.card .venue {padding-top:calc(18 * var(--u));padding-bottom:calc(36 * var(--u));}
+.venue .venue-address {margin:calc(16 * var(--u)) 0;font:calc(11 * var(--u))/1.6 var(--serif);}
+.venue .map {margin:0;border-radius:calc(8 * var(--u));aspect-ratio:306/232;}
+.venue .map :is(iframe,svg) {height:100%;width:100%}
+.venue .row {margin-top:calc(18 * var(--u));}
+.venue #route {font:bold calc(13 * var(--u))/1.5 Arial,sans-serif;text-decoration:none;min-height:0}
+.venue #route::before {content:'➤';font-size:1.1em;transform:rotate(-40deg)}
+.card .place.schedule {
+  padding-top:calc(3 * var(--u));
+  padding-bottom:calc(114 * var(--u));
+  background-image:none;
+}
+.card .schedule::before {
+  right:calc(-98 * var(--u));
+  top:calc(-43 * var(--u));
+  height:calc(342 * var(--u));
+  background-position:left top,left bottom;
+}
+.card .place.schedule::after {height:calc(99 * var(--u));background-size:174% auto;background-position:30% bottom;}
+.schedule .line {margin:calc(10 * var(--u)) 0 0;max-width:none;}
+.schedule .line li {
+  padding:0;min-height:calc(53 * var(--u));gap:0;
+  display:grid;
+  grid-template-columns:15% 20% 15% 50%;
+  align-items:center;
+  color:var(--deep);
+}
+.schedule .line svg {
+  grid-area:1/1;justify-self:start;width:calc(36 * var(--u));height:auto;aspect-ratio:1;
+  padding:calc(7 * var(--u));background:white;color:inherit;
+  border:1px solid currentColor;border-radius:50%;box-shadow:none;
+}
+.schedule .line b {grid-area:1/2;text-align:center;font:calc(12 * var(--u))/1.4 var(--serif);}
+.schedule .line span {grid-area:1/4;font:calc(12 * var(--u))/1.45 var(--serif);}
+.schedule .line li::after {
+  content:'';grid-area:1/3;justify-self:start;margin-left:calc(6 * var(--u));
+  width:calc(8 * var(--u));aspect-ratio:1;
+  border-radius:50%;background:var(--deep);box-shadow:0 0 4px #a5b393;
+}
+.schedule .line li:not(:last-child)::before {
+  left:calc(35% + 10 * var(--u));top:50%;height:100%;bottom:auto;
+  border-left:1px solid var(--sage);
+}

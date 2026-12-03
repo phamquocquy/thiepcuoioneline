@@ -1,0 +1,152 @@
+/* Artwork coordinates are measured on the 383px-wide reference. */
+.card > :is(.hero, .rite, .album) {
+  --u: calc(100cqw / 383);
+  overflow: hidden;
+}
+
+.card .hero {
+  height: calc(800 * var(--u));
+  padding: 0;
+  background: white url('line-decoration.webp') no-repeat calc(253 * var(--u)) calc(-49 * var(--u)) / calc(145 * var(--u)) auto;
+}
+.card .hero::before {
+  content: '';
+  position: absolute;
+  left: calc(-120 * var(--u));
+  top: calc(415 * var(--u));
+  width: calc(175 * var(--u));
+  height: calc(520 * var(--u));
+  background: url('line-decoration.webp') center / contain no-repeat;
+  transform: scaleX(-1);
+}
+.card .hero-flower {
+  top: calc(14 * var(--u));
+  right: calc(-15 * var(--u));
+  width: calc(230 * var(--u));
+}
+.card .hero-pictures { inset: 0; width: 100%; height: 100%; }
+.card .hero-pictures img {
+  width: calc(156 * var(--u));
+  height: calc(201 * var(--u));
+  border: calc(5 * var(--u)) solid #d1dda2;
+  left: calc(60 * var(--u));
+  top: calc(198 * var(--u));
+  transform: rotate(-8deg);
+}
+.card .hero-pictures img + img {
+  left: calc(161 * var(--u));
+  top: calc(316 * var(--u));
+  transform: rotate(12deg);
+}
+.card .hero-names {
+  top: calc(551 * var(--u));
+  left: calc(60 * var(--u));
+  right: calc(60 * var(--u));
+  font: italic 400 calc(28 * var(--u)) / 1.4 var(--serif);
+  color: var(--deep);
+}
+.card .hero-names i {
+  top: calc(-24 * var(--u));
+  left: 28%;
+  font: italic 400 calc(134 * var(--u)) / 1 var(--script);
+}
+.card .hero::after, .card .rite::after {
+  left: 0;
+  width: 100%;
+  height: calc(116 * var(--u));
+  background: url('ribbon-decoration.webp') calc(-40 * var(--u)) bottom / calc(735 * var(--u)) auto no-repeat;
+}
+.card .hero::after { bottom: calc(-9 * var(--u)); }
+.card .rite {
+  padding: calc(69 * var(--u)) calc(38 * var(--u)) calc(114 * var(--u));
+  background: white url('line-decoration.webp') no-repeat calc(310 * var(--u)) calc(207 * var(--u)) / calc(144 * var(--u)) auto;
+}
+.card .rite::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  left: calc(292 * var(--u));
+  top: calc(260 * var(--u));
+  width: calc(184 * var(--u));
+  height: calc(222 * var(--u));
+  background: url('flower-decoration.webp') center / 100% 100% no-repeat;
+  transform: rotate(-40deg) scaleX(-1);
+}
+.card .rite::after { background-position-x: calc(-238 * var(--u)); }
+.card .rite h2, .card .album h2 {
+  margin: 0;
+  font: 700 calc(17 * var(--u)) / 1.4 var(--serif);
+  letter-spacing: .025em;
+  color: var(--deep);
+}
+.card .parents {
+  position: relative;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(28 * var(--u));
+  margin: calc(16 * var(--u)) 0 0;
+}
+.card .parents::after {
+  content: '';
+  position: absolute;
+  top: 22%;
+  left: 50%;
+  height: 56%;
+  border-left: max(1px, calc(1 * var(--u))) solid var(--sage);
+}
+.card .parents > div { padding: 0; border: 0; }
+.card .parents span, .card .parents b { font: 600 calc(10.5 * var(--u)) / 1.65 var(--serif); }
+.card .parents span { margin: 0 0 calc(2 * var(--u)); font-weight: 400; color: var(--ink); }
+.card .parents b { color: var(--deep); }
+.card .parents p { margin: calc(3 * var(--u)) 0 0; font: 400 calc(9.5 * var(--u)) / 1.2 var(--serif); color: var(--ink); text-wrap: wrap; }
+.card .rite .paper { margin: calc(16 * var(--u)) 0 0; padding: 0; }
+.card .rite .paper > .lead, .card .rite .paper h3 {
+  max-width: 100%;
+  margin: 0;
+  font: 400 calc(14 * var(--u)) / 1.45 var(--serif);
+  color: var(--deep);
+}
+.card .names { margin: calc(15 * var(--u)) 0 calc(18 * var(--u)); }
+.card .names .script, .card .names .amp {
+  display: block;
+  margin: 0;
+  color: var(--deep);
+  font: 400 calc(31 * var(--u)) / 1.25 var(--script);
+}
+.card .names small {
+  display: block;
+  margin: calc(5 * var(--u)) 0;
+  font: 400 calc(9 * var(--u)) / 1.3 var(--serif);
+  text-transform: uppercase;
+  letter-spacing: .13em;
+}
+.card .rite .paper > .small { max-width: 85%; margin: calc(3 * var(--u)) 0; font: 400 calc(10 * var(--u)) / 1.35 var(--serif); }
+.card .rite .time {
+  margin: calc(9 * var(--u)) 0;
+  color: var(--ink);
+  text-transform: uppercase;
+  font: 600 calc(10 * var(--u)) / 1.35 var(--serif);
+}
+.card .rite .time span + span { margin-left: calc(15 * var(--u)); }
+.card .rite .when { margin: calc(6 * var(--u)) 0; gap: calc(8 * var(--u)); }
+.card .rite .when strong { padding-right: calc(8 * var(--u)); font: 400 calc(48 * var(--u)) / .96 var(--serif); }
+.card .rite .when span { max-width: none; font: 400 calc(14 * var(--u)) / 1.3 var(--serif); text-transform: uppercase; }
+.card .rite .ceremony-month { display: grid; gap: calc(6 * var(--u)); }
+.card .rite .ceremony-month span::after { content: none; }
+.card .rite [data-k="lunar"] { text-transform: uppercase; }
+
+.card .album { padding: calc(13 * var(--u)) 0 calc(13 * var(--u)); }
+.card .album #gallery { height: calc(272 * var(--u)); margin: calc(28 * var(--u)) 0 0; }
+.card #gallery .swiper-slide {
+  width: calc(180 * var(--u));
+  height: 100%;
+  border-radius: calc(13 * var(--u));
+  box-shadow: 0 calc(10 * var(--u)) calc(17 * var(--u)) #0002;
+}
+.card .album-pagination { position: relative; margin: calc(16 * var(--u)) 0 0; line-height: 1; }
+.card .album-pagination .swiper-pagination-bullet {
+  margin: 0 calc(2.5 * var(--u));
+  width: calc(7 * var(--u));
+  height: calc(7 * var(--u));
+}
+.card .album-pagination .swiper-pagination-bullet-active { width: calc(21 * var(--u)); }
